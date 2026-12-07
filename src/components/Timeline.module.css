@@ -1,0 +1,100 @@
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
+  width: 2px;
+  background-color: var(--accent-border);
+  border-radius: 2px;
+}
+
+.item {
+  position: relative;
+}
+
+.marker {
+  position: absolute;
+  left: -23px;
+  top: 20px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--bg-page);
+  border: 3px solid var(--accent);
+}
+
+.markerActive {
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.meta {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.description {
+  margin: 10px 0 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 640px) {
+  .timeline {
+    padding-left: 30px;
+    gap: 20px;
+  }
+
+  .timeline::before {
+    left: 9px;
+  }
+
+  .marker {
+    left: -27px;
+    top: 22px;
+  }
+
+  .card {
+    padding: 20px 24px;
+  }
+}
